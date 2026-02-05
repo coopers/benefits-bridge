@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from "react";
 import {
   User, Users, DollarSign, Home, FileText, CheckCircle2,
-  ChevronRight, ChevronLeft, Shield, Check, Camera, PenTool, Send,
+  ChevronRight, ChevronLeft, Shield, Check, PenTool, Send,
   ClipboardList
 } from "lucide-react";
 import { PROGRAMS, INITIAL_DATA } from "./constants";
@@ -11,7 +11,7 @@ import { EligibilitySidebar } from "./components/EligibilitySidebar";
 import {
   PersonalSection, HouseholdSection, IncomeSection,
   HousingSection, AdditionalSection, ResultsSection,
-  DocumentsSection, CaptureSection, ApplicationSection, SubmittedSection
+  DocumentsSection, FormCarousel, SubmittedSection
 } from "./steps";
 
 const STEPS = [
@@ -22,8 +22,7 @@ const STEPS = [
   { id: "additional", label: "Additional", icon: FileText, phase: "Intake" },
   { id: "results", label: "Results", icon: CheckCircle2, phase: "Results" },
   { id: "documents", label: "Documents", icon: ClipboardList, phase: "Apply" },
-  { id: "capture", label: "Upload", icon: Camera, phase: "Apply" },
-  { id: "application", label: "Review & Sign", icon: PenTool, phase: "Apply" },
+  { id: "application", label: "Sign & Submit", icon: PenTool, phase: "Apply" },
   { id: "submitted", label: "Next Steps", icon: Send, phase: "Done" },
 ];
 
@@ -59,6 +58,7 @@ const DEMO_DATA = {
 export default function App() {
   const [step, setStep] = useState(0);
   const [data, setData] = useState(INITIAL_DATA);
+  const [submissions, setSubmissions] = useState({});
   const [demoTaps, setDemoTaps] = useState(0);
 
   const update = useCallback((field, value) => {
@@ -70,6 +70,7 @@ export default function App() {
 
   const handleRestart = () => {
     setData(INITIAL_DATA);
+    setSubmissions({});
     setStep(0);
   };
 
@@ -82,9 +83,8 @@ export default function App() {
       case "additional": return <AdditionalSection data={data} update={update} />;
       case "results": return <ResultsSection data={data} results={results} onStartApplications={() => setStep(step + 1)} />;
       case "documents": return <DocumentsSection results={results} />;
-      case "capture": return <CaptureSection results={results} />;
-      case "application": return <ApplicationSection data={data} results={results} />;
-      case "submitted": return <SubmittedSection data={data} results={results} onRestart={handleRestart} />;
+      case "application": return <FormCarousel data={data} results={results} onComplete={(subs) => { setSubmissions(subs); setStep(step + 1); }} onBack={() => setStep(step - 1)} />;
+      case "submitted": return <SubmittedSection data={data} results={results} submissions={submissions} onRestart={handleRestart} />;
       default: return null;
     }
   };
@@ -95,11 +95,11 @@ export default function App() {
   const getNextLabel = () => {
     if (step === 4) return "View Results";
     if (step === 5) return "Start Applications";
-    if (step === 8) return "Submit";
     return "Continue";
   };
 
   const isLastStep = step === STEPS.length - 1;
+  const isCarouselStep = currentStep.id === "application";
 
   return (
     <div className="min-h-screen bg-stone-50" style={{ fontFamily: "'DM Sans', sans-serif" }}>
@@ -207,7 +207,7 @@ export default function App() {
           </div>
 
           {/* Navigation */}
-          {!isLastStep && (
+          {!isLastStep && !isCarouselStep && (
             <div className="flex items-center justify-between mt-4 sticky bottom-0 bg-stone-50 py-3 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:static lg:bg-transparent lg:py-0 lg:mx-0 lg:px-0 z-10">
               <button onClick={() => setStep(Math.max(0, step - 1))}
                 disabled={step === 0}

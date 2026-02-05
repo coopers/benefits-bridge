@@ -5,6 +5,5 @@ export { HousingSection } from "./HousingSection";
 export { AdditionalSection } from "./AdditionalSection";
 export { ResultsSection } from "./ResultsSection";
 export { DocumentsSection } from "./DocumentsSection";
-export { CaptureSection } from "./CaptureSection";
-export { ApplicationSection } from "./ApplicationSection";
+export { FormCarousel } from "./FormCarousel";
 export { SubmittedSection } from "./SubmittedSection";
