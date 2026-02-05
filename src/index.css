@@ -1,3 +1,47 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Progress bar animation for document capture */
+@keyframes progress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.animate-progress {
+  animation: progress 1.5s ease-in-out forwards;
+}
+
+/* Signature drawing animation */
+@keyframes draw-signature {
+  0% {
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+  }
+  100% {
+    stroke-dasharray: 500;
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-signature {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: draw-signature 2s ease-in-out forwards;
+}
+
+/* Hide scrollbar for mobile step indicator */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area padding for mobile */
+@supports (padding: max(0px)) {
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
