@@ -3,7 +3,7 @@ import { SectionTitle } from "../components/ui";
 import { PROGRAMS } from "../constants";
 import { PROGRAM_ROADMAPS } from "../constants/programRoadmaps";
 
-export const SubmittedSection = ({ data, results, onRestart }) => {
+export const SubmittedSection = ({ data, results, submissions = {}, onRestart }) => {
   const eligibleIds = Object.entries(results)
     .filter(([, r]) => r.status === "likely" || r.status === "possible")
     .map(([id]) => id);
@@ -28,9 +28,22 @@ export const SubmittedSection = ({ data, results, onRestart }) => {
         <p className="text-teal-200 text-sm">
           {data.firstName}'s applications for {eligibleIds.length} program{eligibleIds.length !== 1 ? "s" : ""} have been submitted
         </p>
-        <p className="text-teal-300 text-xs mt-2">
-          Confirmation #{Math.random().toString(36).substring(2, 10).toUpperCase()} • {new Date().toLocaleDateString()}
-        </p>
+        {Object.keys(submissions).length > 0 ? (
+          <div className="mt-3 space-y-1">
+            {sortedIds.filter(id => submissions[id]).map(id => {
+              const p = PROGRAMS.find(pr => pr.id === id);
+              return (
+                <p key={id} className="text-teal-200 text-xs">
+                  {p?.name}: <span className="font-mono text-teal-100">#{submissions[id].confirmationId}</span>
+                </p>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="text-teal-300 text-xs mt-2">
+            Confirmation #{Math.random().toString(36).substring(2, 10).toUpperCase()} • {new Date().toLocaleDateString()}
+          </p>
+        )}
       </div>
 
       <SectionTitle sub="Here's what to expect for each program you applied to">Next Steps</SectionTitle>

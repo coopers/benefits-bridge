@@ -39,6 +39,46 @@
   display: none;
 }
 
+/* Slide-in animation for form carousel */
+@keyframes slide-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out forwards;
+}
+
+/* Success flash for signed forms */
+@keyframes success-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.animate-success-flash {
+  animation: success-flash 1.2s ease-in-out forwards;
+}
+
 /* Safe area padding for mobile */
 @supports (padding: max(0px)) {
   .safe-bottom {
